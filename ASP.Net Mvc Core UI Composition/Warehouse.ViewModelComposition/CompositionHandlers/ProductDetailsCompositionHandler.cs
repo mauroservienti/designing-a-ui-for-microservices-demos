@@ -8,17 +8,17 @@ using ServiceComposer.AspNetCore;
 namespace Warehouse.ViewModelComposition.CompositionHandlers;
 
 [CompositionHandler]
-public class ProductDetailsCompositionHandler(HttpClient client, IHttpContextAccessor httpContextAccessor)
+public class ProductDetailsCompositionHandler(HttpClient client)
 {
     [HttpGet("/products/details/{id}")]
-    public async Task Get(string id)
+    public async Task Get(string id, HttpRequest request)
     {
         var url = $"/api/inventory/product/{id}";
         var response = await client.GetAsync(url);
 
         dynamic stockItem = await response.Content.AsExpando();
 
-        dynamic vm = httpContextAccessor.HttpContext!.Request.GetComposedResponseModel();
+        dynamic vm = request.GetComposedResponseModel();
         vm.ProductInventory = stockItem.Inventory;
         vm.ProductOutOfStock = stockItem.Inventory == 0;
     }

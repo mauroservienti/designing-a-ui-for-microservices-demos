@@ -9,7 +9,6 @@ namespace CompositionGateway
     {
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddHttpContextAccessor();
             services.AddHttpClient();
             services.AddRouting();
             services.AddViewModelComposition();

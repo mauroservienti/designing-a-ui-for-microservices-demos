@@ -12,10 +12,10 @@ using Microsoft.AspNetCore.Mvc;
 namespace Catalog.ViewModelComposition.CompositionHandlers;
 
 [CompositionHandler]
-public class AvailableProductsCompositionHandler(HttpClient httpClient, IHttpContextAccessor httpContextAccessor)
+public class AvailableProductsCompositionHandler(HttpClient httpClient)
 {
     [HttpGet("/available/products")]
-    public async Task Handle()
+    public async Task Handle(HttpRequest request)
     {
         var url = $"/api/available/products";
         var response = await httpClient.GetAsync(url);
@@ -23,7 +23,6 @@ public class AvailableProductsCompositionHandler(HttpClient httpClient, IHttpCon
         var availableProducts = await response.Content.As<int[]>();
         var availableProductsViewModel = MapToDictionary(availableProducts);
 
-        var request = httpContextAccessor.HttpContext!.Request;
         var context = request.GetCompositionContext();
         var vm = request.GetComposedResponseModel();
         await context.RaiseEvent(new AvailableProductsLoaded()
