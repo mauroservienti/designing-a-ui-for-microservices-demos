@@ -10,10 +10,10 @@ using ServiceComposer.AspNetCore;
 namespace Shipping.ViewModelComposition.CompositionHandlers;
 
 [CompositionHandler]
-public class ProductDetailsCompositionHandler(HttpClient client, IHttpContextAccessor httpContextAccessor)
+public class ProductDetailsCompositionHandler(HttpClient client)
 {
     [HttpGet("/products/details/{id}")]
-    public async Task Get(string id)
+    public async Task Get(string id, HttpRequest request)
     {
         var url = $"/api/shipping-options/product/{id}";
         var response = await client.GetAsync(url);
@@ -24,7 +24,7 @@ public class ProductDetailsCompositionHandler(HttpClient client, IHttpContextAcc
             .Select(o => o.Option)
             .ToArray();
 
-        var vm = httpContextAccessor.HttpContext!.Request.GetComposedResponseModel();
+        var vm = request.GetComposedResponseModel();
         vm.ProductShippingOptions = string.Join(", ", options);
     }
 }

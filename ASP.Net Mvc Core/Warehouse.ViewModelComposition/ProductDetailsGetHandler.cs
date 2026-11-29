@@ -9,12 +9,11 @@ using Microsoft.AspNetCore.Mvc;
 namespace Warehouse.ViewModelComposition.CompositionHandlers
 {
     [CompositionHandler]
-    class ProductDetailsCompositionHandler(HttpClient client, IHttpContextAccessor httpContextAccessor) 
+    class ProductDetailsCompositionHandler(HttpClient client) 
     {
         [HttpGet("/products/details/{id}")]
-        public async Task Handle()
+        public async Task Handle(HttpRequest request)
         {
-            var request = httpContextAccessor.HttpContext!.Request;
             var id = (string)request.HttpContext.GetRouteData().Values["id"];
 
             var url = $"/api/inventory/product/{id}";

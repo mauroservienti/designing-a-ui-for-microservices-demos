@@ -8,17 +8,17 @@ using ServiceComposer.AspNetCore;
 namespace Sales.ViewModelComposition.CompositionHandlers;
 
 [CompositionHandler]
-public class ProductDetailsCompositionHandler(HttpClient httpClient, IHttpContextAccessor httpContextAccessor)
+public class ProductDetailsCompositionHandler(HttpClient httpClient)
 {
     [HttpGet("/products/details/{id}")]
-    public async Task Get(string id)
+    public async Task Get(string id, HttpRequest request)
     {
         var url = $"/api/prices/product/{id}";
         var response = await httpClient.GetAsync(url);
 
         dynamic productPrice = await response.Content.AsExpando();
 
-        var vm = httpContextAccessor.HttpContext!.Request.GetComposedResponseModel();
+        var vm = request.GetComposedResponseModel();
         vm.ProductPrice = productPrice.Price;
     }
 }
